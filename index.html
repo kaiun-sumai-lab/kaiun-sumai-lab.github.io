@@ -773,5 +773,38 @@
         }
       })();
     </script>
+    <script>
+      // 残り枠数の自動表示（申込カウントと連動。取得できない場合は静的表記のまま）
+      (function(){
+        var API = 'https://script.google.com/macros/s/AKfycbwqP9Xu-9mDF807USaSt06LckO4pM1VHEHazVll21UJ6jz7Lz6v0P8JQWoeCmawM9wU/exec';
+        window.__applyRemaining = function(d){
+          try{
+            if(!d || typeof d.remaining !== 'number') return;
+            var remaining = d.remaining;
+            var ctas = document.querySelectorAll('a.cta-line');
+            var hero = document.querySelector('.hero-price');
+            if(remaining <= 0){
+              ctas.forEach(function(a){
+                a.textContent = '今月は締め切りました';
+                a.removeAttribute('href');
+                a.setAttribute('aria-disabled','true');
+                a.style.pointerEvents = 'none';
+                a.style.opacity = '.55';
+              });
+              if(hero) hero.textContent = 'Zoom個別セッション 60分 ／ 今月分の受付は終了しました';
+            } else if(remaining < d.limit){
+              ctas.forEach(function(a){
+                a.textContent = 'セッションに申し込む（残り' + remaining + '名）';
+              });
+              if(hero) hero.textContent = 'Zoom個別セッション 60分 ／ 今月は残り' + remaining + '名です';
+            }
+          }catch(e){}
+        };
+        var s = document.createElement('script');
+        s.src = API + '?callback=__applyRemaining';
+        s.async = true;
+        document.body.appendChild(s);
+      })();
+    </script>
   </body>
 </html>
