@@ -100,6 +100,13 @@ header{
 .mock .m-diff{text-align:right;font-size:clamp(24px,4vw,32px);font-weight:900;color:var(--gold-bright);font-variant-numeric:tabular-nums;}
 .mock-note{font-size:12px;color:var(--ink-sub);text-align:right;margin-top:8px;}
 
+/* ===== movie ===== */
+.movie-frame{max-width:320px;margin:30px auto 0;}
+.movie-frame video{
+  width:100%;display:block;border-radius:26px;background:#000;
+  border:8px solid #22330f;box-shadow:0 16px 36px rgba(34,64,12,.30);
+}
+
 /* ===== two entries ===== */
 .entries{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 .entry{
@@ -240,6 +247,18 @@ footer .note{max-width:760px;margin:0 auto 14px;text-align:left;font-size:12.5px
     </div>
   </div>
 </div>
+
+<!-- ===== MOVIE ===== -->
+<section style="padding-top:8px;">
+  <div class="wrap center">
+    <span class="eyebrow">Movie</span>
+    <h2>紹介ムービー</h2>
+    <p class="lead">34秒でわかる、退去費用診断の使い方とできること。</p>
+    <div class="movie-frame">
+      <video src="assets/taikyo-promo-v1.mp4" poster="assets/taikyo-promo-v1-thumb.jpg" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
 
 <!-- ===== 2つの入口 ===== -->
 <section style="padding-top:8px;">
